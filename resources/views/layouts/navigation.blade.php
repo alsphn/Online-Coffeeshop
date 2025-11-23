@@ -118,15 +118,51 @@
         <li class="nav-item">
             <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
         </li>
+        @auth
+        @if(auth()->user()->role !== 'admin')
+        <li class="nav-item">
+            <a href="{{ route('member.dashboard') }}" class="nav-link {{ request()->routeIs('member.dashboard') ? 'active' : '' }}">
+                <i class="fas fa-home"></i> Dashboard
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="{{ route('home') }}" class="nav-link {{ request()->routeIs('home') || request()->routeIs('product.*') ? 'active' : '' }}">
+                <i class="fas fa-coffee"></i> Menu
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="{{ route('member.cart.index') }}" class="nav-link {{ request()->routeIs('member.cart.*') ? 'active' : '' }}">
+                <i class="fas fa-shopping-cart"></i> Cart
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="{{ route('member.orders.index') }}" class="nav-link {{ request()->routeIs('member.orders.*') ? 'active' : '' }}">
+                <i class="fas fa-list"></i> Orders
+            </a>
+        </li>
+        @endif
+        @endauth
     </ul>
 
     <!-- Right navbar links -->
     <ul class="navbar-nav ml-auto">
         @auth
-        <li class="nav-item">
-            <span class="nav-link">
+        <li class="nav-item dropdown">
+            <a class="nav-link" data-toggle="dropdown" href="#">
                 <i class="fas fa-user"></i> {{ Auth::user()->name }}
-            </span>
+            </a>
+            <div class="dropdown-menu dropdown-menu-right">
+                <a href="{{ route('logout') }}" class="dropdown-item"
+                    onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </li>
+        @else
+        <li class="nav-item">
+            <a href="{{ route('login') }}" class="nav-link">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </a>
         </li>
         @endauth
     </ul>
